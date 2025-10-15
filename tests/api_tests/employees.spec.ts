@@ -6,6 +6,7 @@ import {
   boundaryEmployees, 
   updateEmployees, 
   testIds,
+  generateUniqueUsername,
 } from '../employeeTestData';
 
 // Shared setup for all employee test suites
@@ -317,5 +318,16 @@ test.describe('Employee Error Handling', () => {
     const response = await employeesAPI.deleteEmployee(testIds.null);
     
     expect(response.status).toBeGreaterThanOrEqual(400);
+  });
+
+  test('should return 404 when updating employee with non-existent ID', async () => {
+    const nonExistentEmployeeData = updateEmployees.updatedEmployee(
+      testIds.nonExistent, 
+      generateUniqueUsername()
+    );
+    
+    const response = await employeesAPI.updateEmployee(nonExistentEmployeeData);
+    
+    expect(response.status).toBe(404);
   });
 });
